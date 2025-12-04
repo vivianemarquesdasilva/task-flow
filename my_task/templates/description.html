@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="task-container">
+    <div class="task-card">
+        <h1 class="task-title">{{ task.name|truncatechars_html:33 }}</h1>
+
+        <p><strong class="info-label">Descrição:</strong></p>
+        {% with desc=task.description %}
+            {% if desc %}
+                <p class="task-description task-info">{{ desc }}</p>
+            {% else %}
+                <p class="task-description task-info">A descrição está vazia.</p>
+            {% endif %}
+        {% endwith %}
+
+        <p>
+            <strong class="info-label">Status:</strong>
+            {% if task.completed %}
+                <p class="task-info">✅ Concluída</p>
+            {% else %}
+                <p class="task-info">⏳ Pendente</p>
+            {% endif %}
+        </p>
+    </div>
+</div>
+{% endblock %}

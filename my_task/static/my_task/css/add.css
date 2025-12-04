@@ -1,0 +1,84 @@
+.task-form {
+    background-color: rgba(20, 20, 20, 0.9);
+    box-shadow: 5px 7px 8px -2px rgba(0, 0, 0, 0.45);
+    width: 90%;
+    max-width: 500px;    
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 20px;
+    border-radius: 8px;
+    gap: 10px;       
+}
+
+.task-form label, input, textarea{
+    font-family: 'Roboto Condensed', sans-serif;
+}
+
+.input-task {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.input-task input,
+.input-task textarea {
+    background-color: #1a1a1a;
+    border: 1px solid #2d2d2d;
+    color: #ffffff;
+    padding: 8px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    font-size: 14px;
+    width: 100%;    
+}
+
+.input-task input:focus,
+.input-task textarea:focus {
+    background-color: #404040;
+    background-color: #1f1f1f;
+    box-shadow: 0 0 0 2px rgba(64, 64, 64, 0.3);
+    outline: none;
+}
+
+.check-field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    align-items: baseline;
+}
+
+.send-button {
+    font-family: 'Montserrat', sans-serif;    
+    width: min(30%, 200px);
+    padding: clamp(2px, 0.5vw, 6px) clamp(15px, 3vw, 27px);
+    margin-top: 10px;
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+    background-color: #2c3e50;
+    color: white;
+    border: 1px solid #34495e;
+    border-radius: 4px;
+    font-size: clamp(11px, 1.3vw, 14px);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.send-button:hover {
+    background-color: #34495e;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.send-button:active {
+    transform: translateY(1px) scale(0.98);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}

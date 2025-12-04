@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">    
+    <title>{% block title %}Minhas tarefas{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'my_task/css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'my_task/css/add.css' %}">
+    <link rel="stylesheet" href="{% static 'my_task/css/description.css' %}">
+    <link rel="stylesheet" href="{% static 'my_task/css/completed.css' %}">
+    <link rel="stylesheet" href="{% static 'my_task/css/pending.css' %}">
+    <link rel="shortcut icon" href="{% static 'my_task/img/favicon.ico' %}" type="image/x-icon">    
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    {% include 'header.html' %}  <!-- Menu importado aqui -->
+    
+    <main>
+        {% block content %}
+        <!-- Conteúdo das páginas filhas virá aqui -->
+        {% endblock %}
+    </main>    
+</body>
+</html>

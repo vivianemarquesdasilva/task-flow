@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<form action="" method="post" class="task-form">
+    {% csrf_token %}
+
+    <div class="input-task">
+        {{ form.name.label_tag }}
+        {{ form.name }}        
+    </div>
+
+    <div class="input-task">
+        {{ form.description.label_tag }}
+        {{ form.description }}
+    </div>
+
+    <div class="check-field">
+        {{ form.completed }}
+        {{ form.completed.label_tag }}
+    </div>
+    
+    <button type="submit" class="send-button">Salvar</button>
+</form>
+{% endblock %}

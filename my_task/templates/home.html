@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="home-screen">
+    <h1 class="main-title">Lista de Tarefas</h1>
+
+    <a href="{% url 'add' %}">
+        <button class="add-button">Adicionar</button>
+    </a>
+    
+    {% for task in page_obj %}
+        <div class="box-task {% if task.completed %}completed-task{% endif %}">
+            <div class="checkbox-and-task">
+                <p class="class-checkbox">
+                    {% if task.completed %}
+                        <svg width="14" height="14" viewBox="0 0 24 24" aria-label="check square" xmlns="http://www.w3.org/2000/svg">                    
+                            <rect x="3" y="3" width="18" height="18" fill="none" stroke="#235de6" stroke-width="2.5" rx="2" ry="2"/>                    
+                            <path d="M7 12l3 3 7-7" fill="none" stroke="#235de6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    {% else %}
+                        <svg width="14" height="14" viewBox="0 0 24 24" aria-label="no check" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="3" y="3" width="18" height="18" fill="none" stroke="#235de6" stroke-width="2.5" rx="2" ry="2"/>
+                        </svg>
+                    {% endif %}
+                </p>
+        
+                <a class="task-name" href="{% url 'description' task.id %}">{{ task.name|truncatechars_html:30|safe }}</a>
+            </div>
+
+            <div class="remove-or-edit">
+                <a class="remove-option" href="{% url 'remove' task.id %}">Remover</a>
+                <a class="edit-option" href="{% url 'edit' task.id %}">Editar</a>
+            </div>                
+        </div> 
+    {% empty %}
+        <p class="no-tasks">Nenhuma tarefa encontrada.</p>
+    {% endfor %}
+    
+    <div class="pagination">
+        {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}">                
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none">
+                    <polyline points="15 6, 9 12, 15 18" stroke="#eae0d5" stroke-width="2.5" 
+                    stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+        {% else %}
+            <span class="disabled">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none">
+                    <polyline points="15 6, 9 12, 15 18" stroke="#eae0d5" stroke-width="2.5" 
+                    stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        {% endif %}
+
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none">
+                    <polyline points="9 6, 15 12, 9 18" stroke="#eae0d5" stroke-width="2.5" 
+                    stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+        {% else %}
+            <span class="disabled">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none">
+                    <polyline points="9 6, 15 12, 9 18" stroke="#eae0d5" stroke-width="2.5" 
+                    stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

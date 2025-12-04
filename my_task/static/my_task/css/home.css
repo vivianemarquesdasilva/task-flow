@@ -1,0 +1,352 @@
+* {
+    margin: 0;
+    padding: 0;    
+    font-family: Arial, Helvetica, sans-serif;
+    box-sizing: border-box;
+    color: #fffafa;    
+}
+
+body {
+    background-color: #0a0908;    
+    min-height: 100vh;
+    overflow-x: hidden;    
+}
+
+font {
+  all: unset !important;
+  font-family: inherit !important;
+  color: inherit !important;
+}
+
+header {    
+    background-color: #141414;
+    box-shadow: 0px 2px 3px 0px rgba(0,0,0,0.55);
+    display: flex;    
+    justify-content: space-between;
+    align-items: center;
+    height: 4.3rem;    
+    padding: 10px 20px;
+    border-radius: 0px 0px 15px 15px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    flex-wrap: wrap;    
+}
+
+.add-button, .add-button * {
+  font-family: 'Montserrat', sans-serif !important;
+  color: #fffafa !important;
+}
+
+.main-title, .main-title * {
+    font-family: 'Inter', sans-serif !important;
+    color: #fffafa !important;
+    font-weight: 700 !important;
+}
+
+.home-screen {
+    display: flex;    
+    text-align: center;  
+    align-items: center;  
+    flex-direction: column;
+    margin-top: 22px;
+    gap: 18px;
+    padding: 0 20px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;    
+}
+
+.home-icon {
+    fill: #fffafa;
+    transition: all 0.3s ease;    
+}
+
+.home-icon:hover {
+    fill: #2c3e50;
+    cursor: pointer; 
+    transform: scale(1.1);
+}
+
+.menu-links {
+    font-weight: 500;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.08rem;
+    text-decoration: none;    
+    padding: 8px 4px;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.menu-links:hover {
+    color: #2c3e50;    
+    cursor: pointer;
+}
+
+.main-title { 
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;    
+    padding: 18px;    
+    font-size: clamp(1.5rem, 5vw, 2rem);    
+    margin-top: 16px;
+    text-wrap: balance;
+    text-align: center;
+    width: 100%;
+}
+
+.add-button {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+    width: auto;
+    padding: 6px 70px;    
+    border-radius: 7px;
+    margin-top: 8px;
+    margin-bottom: 11px;
+    border: none;
+    cursor: pointer;
+    background-color: #22333b;    
+    transition: all 0.3s;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.add-button:hover {
+    background-color: #031017;
+    transform: translateY(-2px);    
+}
+
+.add-button:active {    
+    background-color: #020a0f;
+    transform: translateY(0);
+}
+
+.box-task {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;    
+    gap: 15px;
+    width: 100%;
+    max-width: 500px;
+    min-height: 49px;
+    padding: 13px;    
+    border: 1px solid  #fffafa;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.box-task a {
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+.box-task:hover {
+    background-color: #151515;
+    transform: translateY(-2px);
+}
+
+.checkbox-and-task {    
+    display: flex;
+    align-items: center;    
+    gap: 10px;
+    flex: 1;
+    min-width: 0;    
+}
+
+.checkbox-and-task a {    
+    font-family: 'Montserrat', sans-serif;
+    text-decoration: none;    
+}
+
+.class-checkbox {
+    display: flex;
+    align-items: center;
+    padding: 1px;
+    flex-shrink: 0;
+}
+
+.task-name {
+    transition: all 0.3s ease;
+}
+
+.task-name:hover {
+    color: #2c3e50;
+}
+
+.completed-task {
+    opacity: 0.6;    
+}
+
+.remove-or-edit {
+    display: flex;    
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.remove-or-edit a{
+    font-family: 'Montserrat', sans-serif;    
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: all 0.4s ease;
+    white-space: nowrap;
+}
+
+.completed-task
+.task-name {
+    text-decoration: line-through;    
+}
+
+.completed-task
+.remove-or-edit {
+    text-decoration: none !important;
+}
+
+.remove-or-edit a:hover {
+    color: #fdf0d5;
+}
+
+.remove-option {
+    color: #a90000;    
+}
+
+.edit-option {
+    color: #fda615;
+}
+
+.pagination {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+    margin-bottom: 20px;    
+} 
+
+.pagination a, .pagination span {
+    padding: 5px 10px;
+    border: 1px solid #fffafa;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all 0.4s ease;
+}
+
+.pagination a:hover {
+    background-color: #22333b;
+}
+
+.pagination .disable {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+    header {        
+        padding: 10px 15px;
+    }
+    
+    .menu-links-container {
+        display: flex;
+        gap: 5px;
+    }
+    
+    .menu-links {
+        padding: 6px 10px;
+        font-size: 0.95rem;
+    }
+    
+    .main-title {
+        padding: 12px 5px;
+        margin-top: 8px;
+    }    
+    
+    .add-button {
+        font-size: 1rem;
+        width: auto;
+        padding: 5px 55px;  
+    }
+
+    .home-screen {
+        padding: 0 15px;
+    }
+
+    .box-task {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .remove-or-edit {
+        align-self: flex-end;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 8px 10px;        
+    }
+
+    .menu-links {
+        padding: 5px 8px;
+        font-size: 0.85rem;
+    }
+    
+    .add-button {
+        width: auto;
+        padding: 5px 45px;   
+        font-size: 0.9rem;
+    }    
+
+    .home-screen {
+        padding: 0 10px;
+    }
+
+    .box-task {
+        padding: 8px;
+        flex-wrap: wrap;
+    }
+
+    .remove-or-edit {
+        gap: 8px;
+    }
+
+    .remove-or-edit a {
+        font-size: 0.9rem;
+    }
+
+    .checkbox-and-task {
+        gap: 8px;
+    }
+}
+
+@media (max-width: 350px) {
+    header {
+        padding: 6px 8px;
+    }
+
+    .home-screen {
+        padding: 0 5px;
+    }
+
+    .box-task {
+        padding: 6px;
+    }
+
+    .remove-or-edit {
+        gap: 8px;
+        align-self: auto;
+        align-items: center;
+    }
+
+    .menu-links {
+        padding: 4px 6px;
+        font-size: 0.8rem;
+    }
+
+    .remove-or-edit a {
+        font-size: 0.8rem;
+        padding: 2px 4px;
+    }
+}
